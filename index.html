@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhoomi Mutation Resolution Center | Professional Troubleshooting Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f4f9;
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+        }
+
+        /* LAYOUT: SIDEBAR + MAIN */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR premium */
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, #0a2b3b 0%, #0f3b4f 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 8px 0 28px rgba(0,0,0,0.12);
+            z-index: 10;
+            transition: all 0.2s;
+        }
+
+        .sidebar-header {
+            padding: 30px 22px;
+            border-bottom: 1px solid #2c6e8c;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0 18px 40px 18px;
+        }
+
+        .nav-item {
+            background: rgba(255,255,255,0.07);
+            border-radius: 16px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            padding: 14px 18px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #eef4ff;
+            border: none;
+            width: 100%;
+            text-align: left;
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: #1e6f5c;
+            transform: translateX(6px);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-item.active {
+            background: #2c9b7a;
+            color: white;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            border-left: 3px solid #ffd966;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            padding: 36px 48px;
+            max-width: calc(100% - 300px);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #155f7c, #0a3b4b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .issue-badge {
+            background: #e2eaf1;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1f5e7e;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 48px;
+            padding: 32px 36px;
+            transition: all 0.2s;
+            scroll-margin-top: 24px;
+            border: 1px solid #e9f0f5;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.18);
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-left: 6px solid #2c9b7a;
+            padding-left: 22px;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 28px 0 14px 0;
+            color: #1f5e7a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-grid {
+            background: #fbfefe;
+            border-radius: 24px;
+        }
+
+        pre {
+            background: #0f1a24;
+            color: #eef4ff;
+            padding: 18px 24px;
+            border-radius: 22px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', 'SF Mono', monospace;
+            font-size: 13px;
+            margin: 20px 0;
+            border: 1px solid #2c4a5e;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .note, .info-box {
+            background: #fef7e0;
+            border-left: 6px solid #f4b942;
+            padding: 16px 24px;
+            border-radius: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .warning {
+            background: #ffe6e5;
+            border-left: 6px solid #dc3c2f;
+            padding: 16px 24px;
+            border-radius: 20px;
+            display: flex;
+            gap: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 28px 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        th {
+            background: #1f5068;
+            color: white;
+            padding: 14px 16px;
+            font-weight: 600;
+        }
+        td {
+            border: 1px solid #e2edf2;
+            padding: 12px 16px;
+            background: white;
+        }
+
+        .back2top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1f5e7a;
+            color: white;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: 0.2s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back2top:hover {
+            background: #0e4a62;
+            transform: scale(1.02);
+        }
+
+        hr {
+            margin: 24px 0;
+            border-color: #cddfe8;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar { width: 260px; }
+            .main-content { padding: 24px; }
+            .nav-item { font-size: 0.8rem; padding: 10px 14px; }
+            h2 { font-size: 1.5rem; }
+        }
+
+        @media print {
+            .sidebar, .back2top { display: none; }
+            .main-content { max-width: 100%; padding: 0; }
+        }
+
+        .step-number {
+            background: #2c9b7a;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+        .fa, .fas, .far {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- SIDEBAR: professional clickable nav -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-landmark"></i> Bhoomi<br>Technical Issues</h2>
+            <p><i class="fas fa-tools"></i> Mutation & RTC signing • step-by-step</p>
+        </div>
+        <div class="nav-menu">
+            <div class="nav-item" data-target="issue1"><i class="fas fa-fingerprint"></i> 1. GSC Missing / Stuck</div>
+            <div class="nav-item" data-target="issue2"><i class="fas fa-gavel"></i> 2. Court Order Owners</div>
+            <div class="nav-item" data-target="issue3"><i class="fas fa-file-signature"></i> 3. RTC Signing Failure</div>
+            <div class="nav-item" data-target="issue4"><i class="fas fa-print"></i> 4. Notice Print Pending</div>
+            <div class="nav-item" data-target="issue5"><i class="fas fa-seedling"></i> 5. Crop Insertion Error</div>
+            <div class="nav-item" data-target="issue6"><i class="fas fa-ban"></i> 6. Phody Application Block</div>
+            <div class="nav-item" data-target="issue7"><i class="fas fa-draw-polygon"></i> 7. Sketch Number Missing</div>
+            <div class="nav-item" data-target="summary"><i class="fas fa-table-list"></i> Summary Matrix</div>
+            <div class="nav-item" data-target="safety"><i class="fas fa-shield-alt"></i> Safety Checklist</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1><i class="fas fa-chalkboard-user"></i> Mutation Issues Step by Step Solution</h1>
+        <div class="badge-container">
+            <span class="issue-badge"><i class="fas fa-check-circle"></i> Step-by-step</span>
+            <span class="issue-badge"><i class="fas fa-database"></i> SQL examples</span>
+            <span class="issue-badge"><i class="fas fa-mouse-pointer"></i> Click sidebar → instant jump</span>
+        </div>
+
+        <!-- 1. GSC DETAILED -->
+        <div id="issue1" class="section-card">
+            <h2><i class="fas fa-fingerprint"></i> 1. GSC Number Missing / Stuck at Order Entry</h2>
+            <p><strong>Symptom:</strong> Application remains in "Order Entry" stage. GSC not linked or closed.</p>
+            <div class="step-grid">
+                <h3><i class="fas fa-search"></i> Step 1: Verify GSC existence across tables</h3>
+                <p>Run diagnostic query:</p>
+                <pre>SELECT t.gsc_no AS tran_gsc, a.gsc_no AS appl_gsc 
+FROM tr_mutation t
+LEFT JOIN appl_mutation a ON t.appl_no = a.appl_no
+WHERE t.tran_no = 96 AND t.year_code = 126;</pre>
+                <h3><i class="fas fa-pen-alt"></i> Step 2: Update missing GSC into appl_mutation</h3>
+                <pre>UPDATE appl_mutation
+SET gsc_no = 'RD0013160014070'
+WHERE dist_code = 6 AND taluk_code = 6
+AND appl_no = 267 AND year_code = 123
+AND gsc_no IS NULL;</pre>
+                <h3><i class="fas fa-trash-alt"></i> Step 3: If GSC closed (exists in gsc_update_tran with closed status)</h3>
+                <pre>UPDATE tr_mutation
+SET gsc_no = NULL
+WHERE dist_code = 14 AND gsc_no = 'RD0013160014070';</pre>
+                <h3><i class="fas fa-history"></i> Step 4: Restore from history if needed</h3>
+                <pre>INSERT INTO appl_mutation SELECT * FROM hst_appl_mutation
+WHERE dist_code = 14 AND appl_no = 404 AND year_code = 126;</pre>
+                <div class="note"><i class="fas fa-lightbulb"></i> <strong>Pro Tip:</strong> Always ensure appl_status='ACC' & B_tran details match tr_mutation.</div>
+            </div>
+        </div>
+
+        <!-- 2. COURT ORDER -->
+        <div id="issue2" class="section-card">
+            <h2><i class="fas fa-gavel"></i> 2. Court Order Mutation – Owner Validation</h2>
+            <p><strong>Scenario:</strong> Owners marked 'N' (new) already exist in RTC or owner number conflict.</p>
+            <h3><i class="fas fa-clone"></i> Fix duplicate new owners (N → O)</h3>
+            <pre>UPDATE tr_podi_owner
+SET old_new_owner = 'O'
+WHERE dist_code = 2 AND owner_no IN (30,31) AND land_code = 354;</pre>
+            <h3><i class="fas fa-chart-line"></i> Owner numbering correction (new > max RTC owner)</h3>
+            <pre>-- First find MAX owner_no in rtc_owner for that land
+SELECT MAX(owner_no) FROM rtc_owner WHERE land_code = 354; -- suppose result 26
+UPDATE tr_podi_owner
+SET owner_no = 27, main_owner_no = 27
+WHERE owner_no = 26 AND land_code = 354;</pre>
+            <h3><i class="fas fa-users"></i> Fix main_owner_no mismatch (old owners)</h3>
+            <pre>UPDATE tr_podi_owner
+SET main_owner_no = 12
+WHERE owner_no = 13 AND land_code = 144;</pre>
+            <div class="warning"><i class="fas fa-exclamation-triangle"></i> Critical: For missing RTC owners, use "Higher Court Order" option.</div>
+        </div>
+
+        <!-- 3. RTC SIGNING DETAILS -->
+        <div id="issue3" class="section-card">
+            <h2><i class="fas fa-file-signature"></i> 3. RTC Signing Not Happening (VA Login)</h2>
+            <p><strong>Symptom:</strong> rtc_sign_status = 'Y' but no digital signing occurs.</p>
+            <h3><i class="fas fa-id-card"></i> DSC Token validity check</h3>
+            <pre>SELECT * FROM bhoomicerts WHERE revoked IS NULL AND expiry_date > GETDATE();</pre>
+            <h3><i class="fas fa-database"></i> Master data integrity (soil type & patta)</h3>
+            <p>Ensure mst_soiltype and mst_pattades have valid codes.</p>
+            <h3><i class="fas fa-exchange-alt"></i> MR approved but RTC not updated – rectification</h3>
+            <pre>-- If record exists in tmp_VA (correction pending)
+UPDATE appl_mutation SET rtc_sign = 'M' WHERE appl_no = 567;
+-- If no tmp_VA record, push fresh signing
+UPDATE appl_mutation SET rtc_sign = 'Y' WHERE appl_no = 567;</pre>
+            <div class="note"><i class="fas fa-check-double"></i> Also verify ds_ror + ds_tc consistency: old_new='N' must have valid XML signature records.</div>
+            <h3><i class="fas fa-xml"></i> Unicode XML invalid fix</h3>
+            <p>Use rectification utility to regenerate malformed XML documents.</p>
+        </div>
+
+        <!-- 4. NOTICE PRINT HANGING -->
+        <div id="issue4" class="section-card">
+            <h2><i class="fas fa-print"></i> 4. Notice Print "No records" but pending >3 days</h2>
+            <p><strong>Root Cause:</strong> Hanging transaction — exists in tr_mutation but missing appl_mutation.</p>
+            <h3><i class="fas fa-database"></i> Step 1: Backup hanging transaction</h3>
+            <pre>INSERT INTO Hanging_Records_deleted (hobli_code, village_code, tran_no, year_code, typ_of_mut)
+SELECT hobli_code, village_code, tran_no, year_code, type_of_mut
+FROM tr_mutation WHERE tran_no = 186 AND year_code = 126;</pre>
+            <h3><i class="fas fa-eraser"></i> Step 2: Delete from all child tables</h3>
+            <pre>DELETE FROM tr_mutation WHERE tran_no = 186 AND year_code = 126;
+DELETE FROM tr_mutation_surveynos WHERE tran_no = 186;
+DELETE FROM tr_podi_rtc WHERE tran_no = 186;
+DELETE FROM tr_podi_owner WHERE tran_no = 186;
+DELETE FROM tr_mcultiv WHERE tran_no = 186;
+DELETE FROM tr_crop WHERE tran_no = 186;</pre>
+            <div class="warning"><i class="fas fa-podcast"></i> For Podi mutations: Reset phodymutation_PM.PM_PhodyDataStatus = 0 and delete from phody_data.</div>
+        </div>
+
+        <!-- 5. CROP INSERTION ERROR -->
+        <div id="issue5" class="section-card">
+            <h2><i class="fas fa-seedling"></i> 5. Crop Insertion Error during Auto Mutation</h2>
+            <p><strong>Why:</strong> Owner numbering mismatch between tr_mnewown and rtc_owner/cultivator.</p>
+            <h3><i class="fas fa-calculator"></i> Identify max owner_no in RTC</h3>
+            <pre>SELECT MAX(owner_no) AS max_owner FROM rtc_owner WHERE village_code = 34;</pre>
+            <h3><i class="fas fa-arrow-up"></i> Adjust new owner numbers (conflict resolution)</h3>
+            <pre>UPDATE tr_mnewown
+SET owner_no = 27, main_owner_no = 27
+WHERE owner_no = 26 AND land_code = 21;</pre>
+            <h3><i class="fas fa-link"></i> Synchronize cultivator and crop owners</h3>
+            <pre>UPDATE rtc_cultiv SET cultiv_no = 1, link_owner_no = 1 WHERE land_code = 21 AND year = 126;
+UPDATE rtc_crop SET cultiv_no = 1 WHERE land_code = 21 AND year = 126;</pre>
+            <div class="note"><i class="fas fa-grip-lines-vertical"></i> Golden rule: rtc_owner.owner_no = rtc_cultiv.cultiv_no = rtc_crop.cultiv_no.</div>
+        </div>
+
+        <!-- 6. PHODY BLOCK -->
+        <div id="issue6" class="section-card">
+            <h2><i class="fas fa-ban"></i> 6. "There is a Phody application on this Survey Number"</h2>
+            <p>Active entry in <strong>IMP_MOJINI</strong> blocks new mutation entry.</p>
+            <h3><i class="fas fa-search-location"></i> Verify active Mojini record</h3>
+            <pre>SELECT * FROM IMP_MOJINI WHERE land_code = 555 AND village_code = 63;</pre>
+            <h3><i class="fas fa-check-circle"></i> Confirm Podi mutation completion (check Bhoomi mutation tables)</h3>
+            <p>If mutation is already processed, archive the record:</p>
+            <pre>INSERT INTO IMP_MOJINI_HST (IMP_MOJINI_ID, dist_code, hobli_code, village_code, land_code, mojini_ref_no, inserted_date)
+SELECT ID, dist_code, hobli_code, village_code, land_code, mojini_ref_no, GETDATE()
+FROM IMP_MOJINI WHERE ID = 222;
+
+DELETE FROM IMP_MOJINI WHERE ID = 222;</pre>
+            <div class="warning"><i class="fas fa-skull-crosswalk"></i> Extreme caution: Only after 100% confirmation that mutation is completed. Backup before any deletion.</div>
+        </div>
+
+        <!-- 7. SKETCH NUMBER MISSING -->
+        <div id="issue7" class="section-card">
+            <h2><i class="fas fa-draw-polygon"></i> 7. IMP Mutation – Sketch Number Not Available</h2>
+            <p><strong>Block:</strong> Auto mutation fails because SketchRegistrationNo is NULL.</p>
+            <h3><i class="fas fa-edit"></i> Manual entry via RI Login</h3>
+            <p>Navigate: <strong>RI Login → Provisional Acceptance → Enter Sketch Number</strong></p>
+            <pre>-- Check current sketch value
+SELECT SketchRegistrationNo FROM appl_mutation WHERE appl_no = 267;</pre>
+            <h3><i class="fas fa-check-double"></i> Verification & continue</h3>
+            <p>Even if sketch verification fails due to integration glitch, <strong>continue processing</strong> — mutation will proceed.</p>
+            <div class="note"><i class="fas fa-info-circle"></i> After entering sketch number in provisional acceptance, save and reprocess mutation.</div>
+        </div>
+
+        <!-- SUMMARY MATRIX enhanced -->
+        <div id="summary" class="section-card">
+            <h2><i class="fas fa-table-list"></i> Executive Summary Matrix</h2>
+            <table>
+                <thead><tr><th>Issue Area</th><th>Immediate Corrective Action</th></tr></thead>
+                <tbody>
+                    <tr><td><i class="fas fa-fingerprint"></i> GSC missing in appl_mutation</td><td><code>UPDATE appl_mutation SET gsc_no = 'value'</code></td></tr>
+                    <tr><td><i class="fas fa-fingerprint"></i> GSC closed</td><td><code>UPDATE tr_mutation SET gsc_no = NULL</code></td></tr>
+                    <tr><td><i class="fas fa-gavel"></i> New owner already in RTC</td><td><code>UPDATE tr_podi_owner SET old_new_owner = 'O'</code></td></tr>
+                    <tr><td><i class="fas fa-sort-numeric-up"></i> Owner number conflict</td><td>Set owner_no = MAX(rtc_owner.owner_no)+1</td></tr>
+                    <tr><td><i class="fas fa-file-signature"></i> RTC Sign stuck (Y but no signing)</td><td>Check DSC & master data → update rtc_sign = 'M' or 'Y'</td></tr>
+                    <tr><td><i class="fas fa-print"></i> Notice print hanging</td><td>Backup + delete from tr_mutation & children tables</td></tr>
+                    <tr><td><i class="fas fa-seedling"></i> Crop insertion fails</td><td>Synchronize rtc_owner, rtc_cultiv, rtc_crop owner_no</td></tr>
+                    <tr><td><i class="fas fa-ban"></i> Phody block (IMP_MOJINI)</td><td>Move record to IMP_MOJINI_HST + delete active entry</td></tr>
+                    <tr><td><i class="fas fa-draw-polygon"></i> Sketch number missing</td><td>RI Login → Provisional Acceptance → enter sketch</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SAFETY CHECKLIST (detailed) -->
+        <div id="safety" class="section-card">
+            <h2><i class="fas fa-shield-alt"></i> Mandatory Safety Checklist</h2>
+            <ul style="margin-left: 28px; line-height: 2; list-style-type: none;">
+                <li><i class="fas fa-database"></i> ✅ <strong>Backup first:</strong> Take full backup of tables before any UPDATE/DELETE.</li>
+                <li><i class="fas fa-clipboard-list"></i> ✅ Log original values: keep change log with timestamp and operator ID.</li>
+                <li><i class="fas fa-check-circle"></i> ✅ Verify exact match: confirm dist_code, taluk, appl_no, year_code before executing.</li>
+                <li><i class="fas fa-flask"></i> ✅ Test on a single record in staging environment when possible.</li>
+                <li><i class="fas fa-user-check"></i> ✅ Document change reason: JIRA/CRM ticket reference.</li>
+                <li><i class="fas fa-history"></i> ✅ For appl_mutation restoration: always prefer INSERT from history over recreation.</li>
+            </ul>
+            <div class="note"><i class="fas fa-chalkboard"></i> <strong>Reminder:</strong> For Unicode XML errors, use the rectification utility rather than manual XML editing.</div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background: #e2edf4; border-radius: 28px; padding: 24px; margin-top: 32px; text-align: center;">
+            <p><i class="fas fa-regular fa-building"></i> Revenue Department, Bhoomi | Technical Support v4.0</p>
+             <p><i class="fas fa-code-branch"></i> Last updated: 2026 | Bhoomi Technical Support DC Office Bidar</p>
+        </div>
+    </div>
+</div>
+<button class="back2top" id="back2topBtn"><i class="fas fa-arrow-up"></i> Back to top</button>
+
+<script>
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = {
+        issue1: document.getElementById('issue1'),
+        issue2: document.getElementById('issue2'),
+        issue3: document.getElementById('issue3'),
+        issue4: document.getElementById('issue4'),
+        issue5: document.getElementById('issue5'),
+        issue6: document.getElementById('issue6'),
+        issue7: document.getElementById('issue7'),
+        summary: document.getElementById('summary'),
+        safety: document.getElementById('safety')
+    };
+
+    function removeActiveClass() {
+        navItems.forEach(item => item.classList.remove('active'));
+    }
+
+    function setActiveFromHash() {
+        const hash = window.location.hash.substring(1);
+        if (hash && sections[hash]) {
+            removeActiveClass();
+            const targetNav = document.querySelector(`.nav-item[data-target="${hash}"]`);
+            if (targetNav) targetNav.classList.add('active');
+            sections[hash].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            const firstNav = document.querySelector('.nav-item[data-target="issue1"]');
+            if (firstNav) firstNav.classList.add('active');
+        }
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            const targetId = item.getAttribute('data-target');
+            if (targetId && sections[targetId]) {
+                e.preventDefault();
+                removeActiveClass();
+                item.classList.add('active');
+                sections[targetId].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.location.hash = targetId;
+            }
+        });
+    });
+
+    function updateActiveOnScroll() {
+        let currentActive = null;
+        for (const [key, section] of Object.entries(sections)) {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= 180 && rect.bottom >= 120) {
+                currentActive = key;
+                break;
+            }
+        }
+        if (currentActive) {
+            const activeNav = document.querySelector(`.nav-item[data-target="${currentActive}"]`);
+            if (activeNav && !activeNav.classList.contains('active')) {
+                removeActiveClass();
+                activeNav.classList.add('active');
+            }
+        }
+    }
+
+    window.addEventListener('scroll', () => requestAnimationFrame(updateActiveOnScroll));
+    const backBtn = document.getElementById('back2topBtn');
+    backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.location.hash = '';
+        removeActiveClass();
+        const firstNav = document.querySelector('.nav-item[data-target="issue1"]');
+        if (firstNav) firstNav.classList.add('active');
+    });
+
+    if (window.location.hash) setActiveFromHash();
+    else {
+        removeActiveClass();
+        const defaultNav = document.querySelector('.nav-item[data-target="issue1"]');
+        if (defaultNav) defaultNav.classList.add('active');
+    }
+    updateActiveOnScroll();
+</script>
+</body>
+</html>
+```
